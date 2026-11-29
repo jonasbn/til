@@ -20,6 +20,10 @@ $ curl https://sh.rustup.rs -sSf | sh
 
 Please check [https://rustup.rs/](https://rustup.rs/) for alternative ways of installing.
 
+If you already have **Rust** installed through something else, for example **Homebrew** or your distribution's
+package manager, see [Already installed Rust?](https://rust-lang.github.io/rustup/installation/already-installed-rust.html)
+for how `rustup` handles that and how to let it take over.
+
 The URL actually installs a tool named `rustup`, which is the recommended way of handling your **Rust** installation, `rustup` installs (among other things):
 
 - `rustc`, the **Rust** compiler
@@ -240,6 +244,7 @@ This guide and some [video tutorials](https://www.manning.com/livevideo/rust-in-
 ## Resources
 
 - [rustup.rs - The Rust toolchain installer](https://rustup.rs/)
+- [Already installed Rust?](https://rust-lang.github.io/rustup/installation/already-installed-rust.html)
 - [The Rust Programming Language](https://www.rust-lang.org/en-US/)
 - [Wikipedia](https://en.wikipedia.org/wiki/Rust_(programming_language))
 - [Rust Playground](https://play.rust-lang.org/)
