@@ -694,6 +694,7 @@ icc
 ich
 icloud
 iCloud
+ICMP
 iconColour
 ide
 Ide
@@ -1446,6 +1447,7 @@ tbf
 tbody
 Tcl
 TCLASS
+TCP
 tcp
 td
 Technica
@@ -1519,6 +1521,7 @@ TZ
 ubuntu
 ubuntuforums
 ucsd
+UDP
 Üdvözlöm
 ufoscout
 ui
