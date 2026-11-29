@@ -435,6 +435,8 @@
 - [Deploy an application from a Docker image](digitalocean/deploy_an_application_based_on_a_docker_image.md)
 - [Forward Logging for a static website app](digitalocean/forward_logging_for_an_static_website_app.md)
 - [Use Claude Code to manage droplets with limited resources](digitalocean/use_claude_code_to_manage_droplets_with_limited_resources.md)
+- [Multiple firewall rules with doctl](digitalocean/doctl_firewall_multiple_rules.md)
+- [Ports "0" means all ports in a Cloud Firewall](digitalocean/cloud_firewall_ports_zero.md)
 
 <a id="docker"></a>
 ### Docker - containerization
