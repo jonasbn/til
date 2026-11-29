@@ -535,6 +535,7 @@
 - [Use Ghostty](ghostty/use_ghostty.md)
 - [Visual config editor for Ghostty](ghostty/visual_config_editor.md)
 - [Splits and tabs not in intended directory](ghostty/splits_and_tabs_not_in_intended_directory.md)
+- [Copy on select](ghostty/copy_on_select.md)
 
 <a id="git"></a>
 ### Git - version control system
@@ -1237,6 +1238,8 @@
 - [Tmux Cheat Sheet & Quick Reference](tmux/cheatsheet.md)
 - [Use sesh](tmux/use_sesh.md)
 - [Use tmux-kiosk](tmux/tmux_kiosk.md)
+- [Disable copy on mouse drag](tmux/disable_mouse_copy.md)
+- [Copy on select in Ghostty with tmux](ghostty/copy_on_select.md)
 
 <a id="tokei"></a>
 ### tokei - language statistics - fast
