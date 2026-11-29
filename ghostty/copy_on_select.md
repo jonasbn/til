@@ -1,0 +1,67 @@
+# Copy on Select
+
+On **macOS**, selecting text in Ghostty does _not_ copy it to the clipboard by default. You have to press `cmd+c`, or turn on `copy-on-select`.
+
+Check what your Ghostty is actually using:
+
+```bash
+ghostty +show-config --default | grep copy-on-select
+```
+
+```text
+copy-on-select = none
+```
+
+The default is `primary` on Linux and `none` on everything else, macOS included.
+
+## Enabling it
+
+Add this to your Ghostty configuration, for example `~/.config/ghostty/config`:
+
+```text
+copy-on-select = clipboard
+```
+
+Then reload the configuration with `cmd+shift+,` or restart Ghostty, and validate it:
+
+```bash
+ghostty +validate-config
+ghostty +show-config | grep copy-on-select
+```
+
+## The values
+
+Ghostty 1.4.0 made the setting more than a boolean:
+
+| Value       | Linux                       | macOS            |
+| ----------- | --------------------------- | ---------------- |
+| `none`      | no copy                     | no copy          |
+| `primary`   | selection clipboard         | no effect        |
+| `clipboard` | system clipboard            | system clipboard |
+| `both`      | selection + system          | system clipboard |
+| `true`      | same as `primary`           | same as `clipboard` |
+| `false`     | same as `none`              | same as `none`   |
+
+Use `clipboard` on macOS. It says what it does, and it doesn't rely on what `true` happens to mean on the platform.
+
+## When it seems to work only sometimes
+
+If selecting text _sometimes_ copies and sometimes doesn't, check whether you are inside a terminal multiplexer like **tmux**. With `set -g mouse on`, tmux takes the mouse away from Ghostty, so any copying you see is done by tmux, not Ghostty.
+
+Hold **Shift** while dragging to go around tmux (or any program that has taken the mouse, like vim or Claude Code) and use Ghostty's own selection. With `copy-on-select = clipboard` that copies every time. This depends on `mouse-shift-capture = false`, which is the default.
+
+Shift+drag selects what is on the screen, so with side-by-side tmux panes it grabs text from both. Zoom the pane first with `prefix+z`.
+
+See [Disable copy on mouse drag in tmux](../tmux/disable_mouse_copy.md) for the tmux side.
+
+## Related settings
+
+- `clipboard-trim-trailing-spaces` - trims trailing spaces from what is copied (default `true`)
+- `clipboard-write` - whether programs may write to the clipboard using OSC 52 (default `allow`)
+- `clipboard-read` - whether programs may read the clipboard (default `ask`)
+
+## Resources and References
+
+- [Ghostty Documentation: Configuration reference, copy-on-select](https://ghostty.org/docs/config/reference#copy-on-select)
+- [Ghostty Documentation: Configuration](https://ghostty.org/docs/config)
+- [Disable copy on mouse drag in tmux](../tmux/disable_mouse_copy.md)

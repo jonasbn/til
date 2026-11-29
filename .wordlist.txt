@@ -454,6 +454,7 @@ ElementInclude
 elementpath
 ElementSoup
 elif
+emacs
 emminent
 Én
 enabledrules
@@ -1024,6 +1025,7 @@ nc
 ne
 Nederlandse
 neilb
+Neovim
 netcat
 netnewswire
 newData
@@ -1097,6 +1099,7 @@ ora
 oraclespin
 os
 osascript
+OSC
 osem
 osx
 OSX
@@ -1475,6 +1478,7 @@ tmp
 tmTheme
 tmux
 Tmux
+tmux's
 tmuxinator
 tnsnames
 tnsnamesora
