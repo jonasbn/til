@@ -534,6 +534,7 @@
 - [Using light and dark themes](ghostty/using_light_and_dark_themes.md)
 - [Use Ghostty](ghostty/use_ghostty.md)
 - [Visual config editor for Ghostty](ghostty/visual_config_editor.md)
+- [Splits and tabs not in intended directory](ghostty/splits_and_tabs_not_in_intended_directory.md)
 
 <a id="git"></a>
 ### Git - version control system
