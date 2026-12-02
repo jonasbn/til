@@ -44,7 +44,7 @@ Ghostty 1.4.0 made the setting more than a boolean:
 
 Use `clipboard` on macOS. It says what it does, and it doesn't rely on what `true` happens to mean on the platform.
 
-That advice assumes nothing is capturing the mouse. Inside tmux it does not hold, see below.
+Inside tmux this only works for a plain drag if nothing else is capturing the mouse, see below.
 
 ## When it seems to work only sometimes
 
@@ -64,7 +64,7 @@ Shift+drag works, but you have to remember it. If you would rather have a plain 
 mouse-reporting = false
 ```
 
-Reload with `cmd+shift+,`. A plain drag now always does Ghostty's own selection, and `cmd+c` copies it, whatever tmux or another program asks for.
+Reload with `cmd+shift+,`. A plain drag now always does Ghostty's own selection, whatever tmux or another program asks for. With `copy-on-select = clipboard` the text is on the clipboard as soon as you release the mouse button.
 
 This is the fix when `set -g mouse off` in `tmux.conf` is not enough. A session manager like `agent-deck` sets `mouse on` per session, which overrides the global setting. Check with:
 
@@ -74,7 +74,16 @@ tmux show-options -t <session> mouse
 
 The trade-off: programs that use the mouse, like `vim`, `lazygit` and `htop`, no longer get clicks, scrolling or drags. If you need those, leave `mouse-reporting` at its default (`true`) and use Shift+drag.
 
-With `mouse-reporting = false` you can also keep `copy-on-select = none` and copy explicitly with `cmd+c`. Nothing is copied by accident that way.
+The two settings work together. Tested on macOS in an `agent-deck` tmux session with:
+
+```text
+copy-on-select = clipboard
+mouse-reporting = false
+```
+
+A plain drag put the text on the clipboard without pressing `cmd+c`. To test it yourself, put a known value on the clipboard (`echo before | pbcopy`), drag over other text, and run `pbpaste`.
+
+If you would rather copy explicitly, so nothing is copied by accident, keep `copy-on-select = none` and press `cmd+c` after selecting.
 
 ## Related settings
 
