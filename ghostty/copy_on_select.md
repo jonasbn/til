@@ -72,7 +72,11 @@ This is the fix when `set -g mouse off` in `tmux.conf` is not enough. A session 
 tmux show-options -t <session> mouse
 ```
 
-The trade-off: programs that use the mouse, like `vim`, `lazygit` and `htop`, no longer get clicks, scrolling or drags. If you need those, leave `mouse-reporting` at its default (`true`) and use Shift+drag.
+The trade-off: programs that use the mouse, like `vim`, `lazygit` and `htop`, no longer get clicks, scrolling or drags.
+
+Claude Code is affected too. In full-screen mode (`"tui": "fullscreen"` in its settings) it handles mouse selection and copy itself. With `mouse-reporting = false` that stopped working, and it worked again after setting `mouse-reporting` back to `true`.
+
+If you need those programs to keep the mouse, leave `mouse-reporting` at its default (`true`) and use Shift+drag in the sessions where tmux takes the mouse.
 
 The two settings work together. Tested on macOS in an `agent-deck` tmux session with:
 
