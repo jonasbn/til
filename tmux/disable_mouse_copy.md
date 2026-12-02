@@ -123,6 +123,19 @@ tmux -L copytest kill-server
 
 `set -g mouse off` gives the mouse back to the terminal completely, so every plain drag uses the terminal's own selection. You lose mouse wheel scrolling through tmux history, clicking to focus a pane, and dragging pane borders to resize.
 
+### When mouse off does not work
+
+`set -g mouse off` is only the global default. A session can override it, and some session managers do. `agent-deck` sets `mouse on` on every session it creates, so a plain drag still ends up in tmux copy mode, shown as a highlight that never reaches the clipboard, even with `mouse off` in `tmux.conf`.
+
+Compare the global value with the one on a session:
+
+```bash
+tmux show-options -g mouse
+tmux show-options -t <session> mouse
+```
+
+If the session value is `on`, either unset it per session (`tmux set-option -t <session> -u mouse`, which `agent-deck` may set again), or fix it from the terminal side. In Ghostty, set `mouse-reporting = false`, see [Never let programs take the mouse](../ghostty/copy_on_select.md#never-let-programs-take-the-mouse-mouse-reporting).
+
 ## A note on generated configuration
 
 If part of your tmux configuration is written by a tool (an installer, a plugin or a session manager), put your overrides in a file you own that is sourced _after_ it. Otherwise the next update to that tool may overwrite them.

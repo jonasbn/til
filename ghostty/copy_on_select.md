@@ -44,6 +44,8 @@ Ghostty 1.4.0 made the setting more than a boolean:
 
 Use `clipboard` on macOS. It says what it does, and it doesn't rely on what `true` happens to mean on the platform.
 
+That advice assumes nothing is capturing the mouse. Inside tmux it does not hold, see below.
+
 ## When it seems to work only sometimes
 
 If selecting text _sometimes_ copies and sometimes doesn't, check whether you are inside a terminal multiplexer like **tmux**. With `set -g mouse on`, tmux takes the mouse away from Ghostty, so any copying you see is done by tmux, not Ghostty.
@@ -54,6 +56,26 @@ Shift+drag selects what is on the screen, so with side-by-side tmux panes it gra
 
 See [Disable copy on mouse drag in tmux](../tmux/disable_mouse_copy.md) for the tmux side.
 
+## Never let programs take the mouse: mouse-reporting
+
+Shift+drag works, but you have to remember it. If you would rather have a plain drag always select, turn off mouse reporting in Ghostty, so no program can take the mouse in the first place:
+
+```text
+mouse-reporting = false
+```
+
+Reload with `cmd+shift+,`. A plain drag now always does Ghostty's own selection, and `cmd+c` copies it, whatever tmux or another program asks for.
+
+This is the fix when `set -g mouse off` in `tmux.conf` is not enough. A session manager like `agent-deck` sets `mouse on` per session, which overrides the global setting. Check with:
+
+```bash
+tmux show-options -t <session> mouse
+```
+
+The trade-off: programs that use the mouse, like `vim`, `lazygit` and `htop`, no longer get clicks, scrolling or drags. If you need those, leave `mouse-reporting` at its default (`true`) and use Shift+drag.
+
+With `mouse-reporting = false` you can also keep `copy-on-select = none` and copy explicitly with `cmd+c`. Nothing is copied by accident that way.
+
 ## Related settings
 
 - `clipboard-trim-trailing-spaces` - trims trailing spaces from what is copied (default `true`)
@@ -63,5 +85,7 @@ See [Disable copy on mouse drag in tmux](../tmux/disable_mouse_copy.md) for the 
 ## Resources and References
 
 - [Ghostty Documentation: Configuration reference, copy-on-select](https://ghostty.org/docs/config/reference#copy-on-select)
+- [Ghostty Documentation: Configuration reference, mouse-reporting](https://ghostty.org/docs/config/reference#mouse-reporting)
+- [Ghostty Documentation: Configuration reference, mouse-shift-capture](https://ghostty.org/docs/config/reference#mouse-shift-capture)
 - [Ghostty Documentation: Configuration](https://ghostty.org/docs/config)
 - [Disable copy on mouse drag in tmux](../tmux/disable_mouse_copy.md)
