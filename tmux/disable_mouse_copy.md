@@ -2,6 +2,46 @@
 
 With `set -g mouse on`, tmux handles mouse selection itself. A drag selects text and, depending on your configuration, copies it to the system clipboard. This can get in the way of the terminal's own copy on select, for example [Ghostty's](../ghostty/copy_on_select.md), and can overwrite your clipboard when you didn't mean to copy.
 
+## Using agent-deck? Start here
+
+If you run your sessions through `agent-deck` and a plain drag shows a **yellow** highlight that never reaches the clipboard, setting `mouse off` in `tmux.conf` will not help. `agent-deck` sets `mouse on` on every tmux session it creates, and a session-level value wins over the global one. Yellow is tmux's copy-mode selection, so it is tmux that has the mouse, not your terminal.
+
+Compare the global value with the one on a session:
+
+```bash
+tmux show-options -g mouse
+tmux show-options -t <session> mouse
+```
+
+A global `off` and a session `on` confirms it.
+
+The fix is in the `agent-deck` configuration, `~/.config/agent-deck/config.toml`:
+
+```toml
+[tmux]
+mouse = false
+```
+
+This tells `agent-deck` not to set `mouse` on its sessions. The option was added for [issue #730](https://github.com/asheshgoplani/agent-deck/issues/730), where it broke text selection in the VS Code terminal. Restart `agent-deck` so it reads the file.
+
+The option only stops _new_ `mouse on` settings. Sessions that already have one keep it, so remove the session-level override and let them inherit the global value:
+
+```bash
+tmux list-sessions -F '#{session_name}' | grep '^agentdeck_' | while read -r s; do
+  tmux set-option -t "$s" -u mouse
+done
+```
+
+Then check that every session reports `off`, and drag over some text. It should now use the terminal's own selection, so copy it as you normally do in your terminal, for example `cmd+c` in Ghostty.
+
+Tested with tmux 3.8 and `agent-deck` v1.16.42 on macOS.
+
+### What you give up
+
+With `mouse off`, tmux does not hand mouse events to the program in the pane. Expect that programs which handle the mouse themselves, like Claude Code in full-screen mode, no longer get clicks and drags, and that the mouse wheel no longer scrolls tmux history. Use the terminal's selection instead, and `prefix+[` for history.
+
+If you need the mouse in tmux, the alternative is to leave `mouse on` and go around it with Shift+drag, see [Copy on Select in Ghostty](../ghostty/copy_on_select.md).
+
 ## Where the copying comes from
 
 tmux copies in two ways:
@@ -123,6 +163,8 @@ tmux -L copytest kill-server
 
 `set -g mouse off` gives the mouse back to the terminal completely, so every plain drag uses the terminal's own selection. You lose mouse wheel scrolling through tmux history, clicking to focus a pane, and dragging pane borders to resize.
 
+`set -g mouse off` is only the global default. A session can override it, and some session managers do, see [Using agent-deck? Start here](#using-agent-deck-start-here).
+
 ## A note on generated configuration
 
 If part of your tmux configuration is written by a tool (an installer, a plugin or a session manager), put your overrides in a file you own that is sourced _after_ it. Otherwise the next update to that tool may overwrite them.
@@ -132,3 +174,5 @@ If part of your tmux configuration is written by a tool (an installer, a plugin 
 - [tmux manual page](https://man.openbsd.org/tmux)
 - [tmux Wiki: Clipboard](https://github.com/tmux/tmux/wiki/Clipboard)
 - [Copy on Select in Ghostty](../ghostty/copy_on_select.md)
+- [GitHub: asheshgoplani/agent-deck](https://github.com/asheshgoplani/agent-deck)
+- [GitHub agent-deck issue 730: Add option to disable mouse capture in tmux sessions](https://github.com/asheshgoplani/agent-deck/issues/730)
