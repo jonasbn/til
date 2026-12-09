@@ -1241,6 +1241,7 @@
 - [Use sesh](tmux/use_sesh.md)
 - [Use tmux-kiosk](tmux/tmux_kiosk.md)
 - [Disable copy on mouse drag](tmux/disable_mouse_copy.md)
+- [Move tmux's sockets out of /tmp](tmux/custom_tmux_tmpdir.md)
 - [Copy on select in Ghostty with tmux](ghostty/copy_on_select.md)
 
 <a id="tokei"></a>

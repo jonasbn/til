@@ -202,6 +202,7 @@ chrishunt
 chriswinters
 chsh
 ci
+CI
 citusdata
 classList
 className
