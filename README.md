@@ -12,6 +12,7 @@
   - [ack - an alternative to grep](#ack---an-alternative-to-grep)
   - [afplay - play audio files from the commandline on macOS](#afplay---play-audio-files-from-the-commandline-on-macos)
   - [ag - also known as the Silversurfer, fast alternative to ack and grep](#ag---also-known-as-the-silversurfer-fast-alternative-to-ack-and-grep)
+  - [agent-deck - terminal session manager for AI coding agents](#agent-deck---terminal-session-manager-for-ai-coding-agents)
   - [AI - Artificial Intelligence](#ai---artificial-intelligence)
   - [API - Application Programming Interface](#api---application-programming-interface)
   - [awk](#awk)
@@ -184,6 +185,11 @@
 ### ag - also known as the Silversurfer, fast alternative to ack and grep
 
 - [Use ag](ag/use_ag.md)
+
+<a id="agent-deck"></a>
+### agent-deck - terminal session manager for AI coding agents
+
+- [Recovering agent-deck Sessions After tmux Dies](agent-deck/recover_sessions_after_tmux_crash.md)
 
 <a id="ai"></a>
 ### AI - Artificial Intelligence

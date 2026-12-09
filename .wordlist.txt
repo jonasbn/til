@@ -64,6 +64,7 @@ artistid
 arungupta
 ASchema
 Ashraf
+asheshgoplani
 askubuntu
 assigment
 aswell
@@ -77,6 +78,7 @@ attemtion
 Attemtpting
 attrs
 aut
+auth
 autem
 AUTH
 authorname
@@ -1197,6 +1199,7 @@ probot
 Probot
 proces
 Proces
+process's
 programing
 projectA
 prolog
