@@ -1306,6 +1306,7 @@
 - [Perl Language Server Extension](vscode/perl-language-server_extension.md)
 - [Search and Replace Empty Lines](vscode/search_and_replace_empty_lines.md)
 - [Using light and dark themes](vscode/using_light_and_dark_themes.md)
+- [A VS Code profile for viewing Markdown in preview mode](vscode/markdown_preview_profile.md)
 
 <a id="warp"></a>
 ### Warp - a modern terminal emulator with AI integration
